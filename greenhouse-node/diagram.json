@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "author": "Daniel G Adarve",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0 },
+    { "type": "wokwi-dht22", "id": "dht", "top": -80, "left": 60 },
+    { "type": "wokwi-potentiometer", "id": "pot", "top": -80, "left": 160 }
+  ],
+  "connections": [
+    ["dht:VCC", "esp:3V3", "red", []],
+    ["dht:GND", "esp:GND.1", "black", []],
+    ["dht:SDA", "esp:4", "green", []],
+    ["pot:VCC", "esp:3V3", "red", []],
+    ["pot:GND", "esp:GND.2", "black", []],
+    ["pot:SIG", "esp:34", "orange", []]
+  ]
+}
