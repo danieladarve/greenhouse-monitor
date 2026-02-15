@@ -1,0 +1,18 @@
+{
+  "name": "greenhouse-backend",
+  "version": "1.0.0",
+  "description": "Greenhouse monitor backend - MQTT subscriber, SQLite storage, real-time dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0",
+    "mqtt": "^5.10.0",
+    "node-telegram-bot-api": "^0.66.0",
+    "socket.io": "^4.8.0"
+  }
+}
