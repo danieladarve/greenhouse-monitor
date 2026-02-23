@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenhouse Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <h1>Greenhouse Monitor</h1>
+    <div id="cards"></div>
+    <h2>Temperature History</h2>
+    <canvas id="tempChart" height="80"></canvas>
+    <h2>Soil Moisture History</h2>
+    <canvas id="soilChart" height="80"></canvas>
+    <script src="dashboard.js"></script>
+</body>
+</html>
