@@ -1,9 +1,10 @@
 # Dependencies
 node_modules/
 
-# Environment
+# Environment / Secrets
 .env
 *.db
+secrets.h
 
 # PlatformIO
 .pio/
