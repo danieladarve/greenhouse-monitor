@@ -1,18 +1,53 @@
 const socket = io();
 const cardsEl = document.getElementById('cards');
 
-// Track latest reading per node for the cards
 const latest = {};
 
+function createEl(tag, attrs, children) {
+    const el = document.createElement(tag);
+    if (attrs) {
+        for (const [key, val] of Object.entries(attrs)) {
+            if (key === 'className') el.className = val;
+            else el.setAttribute(key, val);
+        }
+    }
+    if (children) {
+        for (const child of children) {
+            if (typeof child === 'string') {
+                el.appendChild(document.createTextNode(child));
+            } else {
+                el.appendChild(child);
+            }
+        }
+    }
+    return el;
+}
+
 function renderCards() {
-    cardsEl.innerHTML = Object.values(latest).map(r => `
-        <div class="card">
-            <h3><span class="status"></span>${r.node}</h3>
-            <p>Temp: <strong>${r.temp_c} &deg;C</strong></p>
-            <p>Humidity: <strong>${r.humidity_pct}%</strong></p>
-            <p>Soil: <strong>${r.soil_pct}%</strong></p>
-        </div>
-    `).join('');
+    cardsEl.replaceChildren();
+    for (const r of Object.values(latest)) {
+        const status = createEl('span', { className: 'status' });
+        const h3 = createEl('h3', null, [status, r.node]);
+
+        const tempVal = r.temp_c != null ? `${r.temp_c} \u00B0C` : 'N/A';
+        const humVal = r.humidity_pct != null ? `${r.humidity_pct}%` : 'N/A';
+
+        const pTemp = createEl('p', null, [
+            'Temp: ',
+            createEl('strong', null, [tempVal])
+        ]);
+        const pHum = createEl('p', null, [
+            'Humidity: ',
+            createEl('strong', null, [humVal])
+        ]);
+        const pSoil = createEl('p', null, [
+            'Soil: ',
+            createEl('strong', null, [`${r.soil_pct}%`])
+        ]);
+
+        const card = createEl('div', { className: 'card' }, [h3, pTemp, pHum, pSoil]);
+        cardsEl.appendChild(card);
+    }
 }
 
 // Charts
@@ -44,7 +79,7 @@ const soilChart = new Chart(document.getElementById('soilChart'), {
     }
 });
 
-const history = {}; // { node_id: [readings] }
+const history = {};
 const MAX_POINTS = 120;
 const colors = ['#22c55e', '#3b82f6', '#f59e0b'];
 
