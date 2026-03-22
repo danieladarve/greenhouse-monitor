@@ -114,8 +114,8 @@ if (process.env.MQTT_USER) {
     mqttOpts.password = process.env.MQTT_PASS;
 }
 
-alerts.init(process.env.TELEGRAM_BOT_TOKEN);
-mqttHandler.start(process.env.MQTT_BROKER, mqttOpts, config, process.env.TELEGRAM_CHAT_ID, io);
+alerts.init(process.env.TELEGRAM_BOT_TOKEN, process.env.TELEGRAM_CHAT_ID);
+mqttHandler.start(process.env.MQTT_BROKER, mqttOpts, config, io);
 
 // --- Graceful shutdown ---
 function shutdown(signal) {

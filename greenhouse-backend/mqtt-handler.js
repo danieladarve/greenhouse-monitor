@@ -3,7 +3,7 @@ const { insertReading } = require('./db');
 const { checkThresholds } = require('./alerts');
 const { validateReading } = require('./validate');
 
-function start(brokerUrl, mqttOpts, config, chatId, io) {
+function start(brokerUrl, mqttOpts, config, io) {
     const client = mqtt.connect(brokerUrl, mqttOpts);
 
     client.on('connect', () => {
@@ -28,7 +28,7 @@ function start(brokerUrl, mqttOpts, config, chatId, io) {
                 insertReading.run(data);
             }
 
-            checkThresholds(data, config, chatId);
+            checkThresholds(data, config);
             io.emit('reading', data);
         } catch (err) {
             console.error('Bad MQTT message:', err.message);
