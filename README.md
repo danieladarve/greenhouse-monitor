@@ -14,10 +14,10 @@ An ESP32-based sensor network that tracks temperature, humidity, and soil moistu
        ▼                 ▼                 ▼
 ┌─────────────────────────────────────────────────┐
 │              Raspberry Pi 4                     │
-│  ┌──────────┐  ┌──────────┐  ┌───────────────┐ │
-│  │Mosquitto │→ │ Node.js  │→ │   SQLite DB   │ │
-│  │  MQTT    │  │ Backend  │  │ (readings.db) │ │
-│  └──────────┘  └────┬─────┘  └───────────────┘ │
+│  ┌──────────┐  ┌──────────┐  ┌───────────────┐  │
+│  │Mosquitto │→ │ Node.js  │→ │   SQLite DB   │  │
+│  │  MQTT    │  │ Backend  │  │ (readings.db) │  │
+│  └──────────┘  └────┬─────┘  └───────────────┘  │
 │                     │ Socket.IO                 │
 │                ┌────▼─────┐                     │
 │                │Dashboard │                     │
